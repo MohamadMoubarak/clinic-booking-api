@@ -1,36 +1,39 @@
 package com.mohamadspring.clinic.doctor;
 
 import org.springframework.stereotype.Service;
-
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
-public class DoctorService {
-    private final Map<Long, Doctor> doctors = new ConcurrentHashMap<>();
-    private final AtomicLong nextId = new AtomicLong(1);
+@Transactional(readOnly = true)
+public class DoctorService{
 
-    public List<Doctor> findAll(){
-        return List.copyOf(doctors.values());
+    private final DoctorRepository doctorRepository;
+
+    public DoctorService(DoctorRepository doctorRepository){
+        this.doctorRepository = doctorRepository;
     }
 
-    public Optional<Doctor> findById(long id){
-        return Optional.ofNullable(doctors.get(id));
+    public List<DoctorResponse> findAll(){
+        return doctorRepository.findAll().stream().map(DoctorResponse::from).toList();
     }
 
-    public Doctor create(CreateDoctorRequest request){
-        long id = nextId.getAndIncrement();
-        Doctor doctor = new Doctor(id, request.name(), request.specialty());
-        doctors.put(id, doctor);
-        return doctor;
+    public Optional<DoctorResponse> findById(long id){
+        return doctorRepository.findById(id).map(DoctorResponse::from);
     }
 
+    @Transactional
+    public DoctorResponse create(CreateDoctorRequest request){
+        Doctor doctor = new Doctor(request.name(),request.specialty());
+        return DoctorResponse.from(doctorRepository.save(doctor));
+    }
+
+    @Transactional
     public boolean deleteDoctor(long id){
-        return doctors.remove(id) != null;
+        if(!doctorRepository.existsById(id)) return false;
+        doctorRepository.deleteById(id);
+        return true;
     }
-
 }

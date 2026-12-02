@@ -16,23 +16,23 @@ public class DoctorController {
     }
 
     @GetMapping
-    public List<Doctor> findAll(){
+    public List<DoctorResponse> findAll(){
         return doctorService.findAll();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Doctor> findById(@PathVariable long id){
+    public ResponseEntity<DoctorResponse> findById(@PathVariable long id){
         return ResponseEntity.of(doctorService.findById(id));
     }
 
     @PostMapping
-    public ResponseEntity<Doctor> create(@RequestBody CreateDoctorRequest request) {
-        Doctor doctor = doctorService.create(request);
+    public ResponseEntity<DoctorResponse> create(@RequestBody CreateDoctorRequest request) {
+        DoctorResponse doctor = doctorService.create(request);
         return ResponseEntity.created(URI.create("/api/doctors/" + doctor.id())).body(doctor);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Doctor> deletebyId(@PathVariable long id){
+    public ResponseEntity<Void> deletebyId(@PathVariable long id){
         return doctorService.deleteDoctor(id) ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
     }
 
