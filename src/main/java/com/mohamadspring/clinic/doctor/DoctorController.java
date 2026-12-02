@@ -1,5 +1,6 @@
 package com.mohamadspring.clinic.doctor;
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,13 +27,13 @@ public class DoctorController {
     }
 
     @PostMapping
-    public ResponseEntity<DoctorResponse> create(@RequestBody CreateDoctorRequest request) {
+    public ResponseEntity<DoctorResponse> create(@Valid @RequestBody CreateDoctorRequest request) {
         DoctorResponse doctor = doctorService.create(request);
         return ResponseEntity.created(URI.create("/api/doctors/" + doctor.id())).body(doctor);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletebyId(@PathVariable long id){
+    public ResponseEntity<Void> deleteById(@PathVariable long id){
         return doctorService.deleteDoctor(id) ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
     }
 
