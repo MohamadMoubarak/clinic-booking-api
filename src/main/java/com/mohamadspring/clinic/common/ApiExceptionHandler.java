@@ -1,6 +1,7 @@
 package com.mohamadspring.clinic.common;
 
 import com.mohamadspring.clinic.appointment.SlotUnavailableException;
+import com.mohamadspring.clinic.auth.InvalidCredentialsException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -72,6 +73,13 @@ public class ApiExceptionHandler {
     public ProblemDetail handleMissingParameter(MissingServletRequestParameterException ex){
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "The request parameter '" + ex.getParameterName() + "' is missing");
         problem.setTitle("Missing Parameter");
+        return problem;
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ProblemDetail handleInvalidCredentials(InvalidCredentialsException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, ex.getMessage());
+        problem.setTitle("Login failed");
         return problem;
     }
 }
