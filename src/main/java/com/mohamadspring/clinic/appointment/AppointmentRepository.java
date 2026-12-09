@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
 public interface AppointmentRepository extends JpaRepository<Appointment, Long> {
     @Query("""
@@ -16,4 +17,10 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
     boolean existsOverlapping(Long doctorId, Instant startsAt, Instant endsAt);
 
     List<Appointment> findByDoctorIdOrderByStartsAt(Long doctorId);
+
+    List<Appointment> findByDoctorIdAndPatientIdOrderByStartsAt(Long doctorId, Long patientId);
+
+    List<Appointment> findByPatientIdOrderByStartsAt(Long patientId);
+
+    Optional<Appointment> findByIdAndPatientId(Long id, Long patientId);
 }
