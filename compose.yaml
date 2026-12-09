@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_DB: clinic
+      POSTGRES_USER: clinic_app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinic_app -d clinic"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/clinic
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?SET JWT_SECRET in .env}
+      SPRINGDOC_API_DOCS_ENABLED: ${API_DOCS_ENABLED:-true}
+      SPRINGDOC_SWAGGER_UI_ENABLED: ${API_DOCS_ENABLED:-true}
+    ports:
+      - "8080:8080"
+volumes:
+  db-data:
