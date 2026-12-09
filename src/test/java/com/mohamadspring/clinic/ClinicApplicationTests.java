@@ -1,10 +1,8 @@
 package com.mohamadspring.clinic;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest
-class ClinicApplicationTests {
+class ClinicApplicationTests extends IntegrationTest {
 
 	@Test
 	void contextLoads() {
