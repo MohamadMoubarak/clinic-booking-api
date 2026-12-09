@@ -1,4 +1,4 @@
-package com.mohamadspring.clinic.Appointment;
+package com.mohamadspring.clinic.appointment;
 
 import com.mohamadspring.clinic.IntegrationTest;
 import org.junit.jupiter.api.BeforeEach;
